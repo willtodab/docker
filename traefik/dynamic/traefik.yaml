@@ -1,0 +1,7 @@
+http:
+  routers:
+    traefik:
+      rule: "Host(`traefik.home.arpa`)"
+      entryPoints:
+        - web
+      service: api@internal

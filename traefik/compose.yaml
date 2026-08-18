@@ -1,0 +1,48 @@
+services:
+  traefik:
+    image: traefik:v3.7
+    container_name: traefik
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    command:
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+      # Enable the Docker provider so Traefik can discover containers.
+      - --providers.docker=true
+
+      # Only expose containers that we explicitly label.
+      - --providers.docker.exposedbydefault=false
+
+      # HTTP entry point.
+      - --entrypoints.web.address=:80
+
+      # HTTPS entry point; we will configure certificates later.
+      - --entrypoints.websecure.address=:443
+
+      # Temporary dashboard access on port 8080.
+      - --api.insecure=true
+
+      # Useful while learning and troubleshooting.
+      - --log.level=INFO
+      - --accesslog=true
+
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+
+    volumes:
+      # Read-only access lets Traefik discover Docker containers.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+    networks:
+      - proxy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  proxy:
+    name: proxy

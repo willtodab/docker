@@ -1,0 +1,13 @@
+http:
+  routers:
+    homepage:
+      rule: "Host(`homepage.home.arpa`)"
+      entryPoints:
+        - web
+      service: homepage
+
+  services:
+    homepage:
+      loadBalancer:
+        servers:
+          - url: "http://10.101.112.159:3000"

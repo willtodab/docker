@@ -1,0 +1,13 @@
+http:
+  routers:
+    plex:
+      rule: "Host(`plex.home.arpa`)"
+      entryPoints:
+        - web
+      service: plex
+
+  services:
+    plex:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:32400"

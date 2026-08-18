@@ -1,0 +1,94 @@
+# ============================================================
+# Secrets / environment files
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+secrets/
+**/secrets/
+
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Traefik / Let's Encrypt certificate storage
+acme.json
+**/acme.json
+
+
+# ============================================================
+# Logs
+# ============================================================
+
+*.log
+*.log.*
+logs/
+**/logs/
+
+
+# ============================================================
+# Databases / runtime state
+# ============================================================
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+data/
+**/data/
+
+volumes/
+**/volumes/
+
+
+# ============================================================
+# Plex
+# Plex config contains metadata, databases, cookies,
+# authentication/session data, thumbnails, etc.
+# ============================================================
+
+plex/config/
+
+
+# ============================================================
+# Home Assistant
+# Keep compose/config YAML you intentionally want in Git,
+# but exclude sensitive/runtime-generated state.
+# ============================================================
+
+homeassistant/config/.cache/
+homeassistant/config/.storage/
+homeassistant/config/.HA_VERSION
+homeassistant/config/.ha_run.lock
+
+homeassistant/config/.storage/
+homeassistant/config/secrets.yaml
+homeassistant/config/home-assistant_v2.db*
+homeassistant/config/home-assistant.log*
+homeassistant/config/backups/
+homeassistant/config/tts/
+
+
+# ============================================================
+# Retired Pi-hole installation
+# Keep it local unless we deliberately sanitize it later.
+# ============================================================
+
+pihole-retired-2026-08-05/
+
+
+# ============================================================
+# Editor / OS junk
+# ============================================================
+
+.DS_Store
+Thumbs.db
+
+*.swp
+*.swo
+*~
